@@ -14,7 +14,9 @@ $ portscan localhost -p 8760-8770 --banners
 PORT      STATE     SERVICE       LATENCY   BANNER
 8765/tcp  open                    0.7 ms    HTTP/1.0 200 OK
 
-Scanned 11 ports on localhost (127.0.0.1) in 0.01 s: 1 open, 10 closed, 0 filtered
+Scanned 11 ports on localhost (127.0.0.1) in 3.11 s: 1 open, 10 closed, 0 filtered
+
+(Captured on Windows, where each refused connect takes about 2 s; see below.)
 
 $ portscan 127.0.0.1 -p 8765,1 --json
 {
