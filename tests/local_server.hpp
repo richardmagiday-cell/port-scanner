@@ -3,6 +3,9 @@
 // A tiny loopback TCP server for tests. It accepts connections on a free port
 // and runs `on_client` for each, until destroyed.
 #if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX  // keep windows.h from defining min/max macros
+#endif
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #else

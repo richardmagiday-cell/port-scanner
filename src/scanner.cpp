@@ -1,4 +1,7 @@
 #if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX  // keep windows.h from defining min/max macros
+#endif
 #ifndef FD_SETSIZE
 #define FD_SETSIZE 1024  // Windows fd_set is an array; the default of 64 is too small
 #endif
