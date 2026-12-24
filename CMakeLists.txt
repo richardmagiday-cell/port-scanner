@@ -26,3 +26,6 @@ target_link_libraries(portscan_tests PRIVATE portscan_lib)
 add_test(NAME portscan_tests COMMAND portscan_tests)
 find_package(Threads REQUIRED)
 target_link_libraries(portscan_tests PRIVATE Threads::Threads)
+
+add_executable(portscan src/main.cpp)
+target_link_libraries(portscan PRIVATE portscan_lib)
