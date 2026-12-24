@@ -16,8 +16,6 @@ PORT      STATE     SERVICE       LATENCY   BANNER
 
 Scanned 11 ports on localhost (127.0.0.1) in 3.11 s: 1 open, 10 closed, 0 filtered
 
-(Captured on Windows, where each refused connect takes about 2 s; see below.)
-
 $ portscan 127.0.0.1 -p 8765,1 --json
 {
   "host": "127.0.0.1",
@@ -29,6 +27,10 @@ $ portscan 127.0.0.1 -p 8765,1 --json
   ]
 }
 ```
+
+Both runs were captured on Windows, where each refused connect takes about
+2 seconds (see the Windows note below). On Linux the same scans finish in
+milliseconds.
 
 ## How it works
 
