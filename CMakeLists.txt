@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.16)
+project(port_scanner LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(MSVC)
+  add_compile_options(/W4)
+else()
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+file(GLOB LIB_SOURCES CONFIGURE_DEPENDS src/*.cpp)
+list(FILTER LIB_SOURCES EXCLUDE REGEX ".*/main\\.cpp$")
+add_library(portscan_lib ${LIB_SOURCES})
+target_include_directories(portscan_lib PUBLIC include)
+if(WIN32)
+  target_link_libraries(portscan_lib PUBLIC ws2_32)
+endif()
+
+enable_testing()
+file(GLOB TEST_SOURCES CONFIGURE_DEPENDS tests/*.cpp)
+add_executable(portscan_tests ${TEST_SOURCES})
+target_link_libraries(portscan_tests PRIVATE portscan_lib)
+add_test(NAME portscan_tests COMMAND portscan_tests)
+find_package(Threads REQUIRED)
+target_link_libraries(portscan_tests PRIVATE Threads::Threads)
