@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Scan a local web server
+        shell: bash
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 &
+          sleep 2
+          cli=$(find build -type f \( -name portscan -o -name portscan.exe \) | head -1)
+          "$cli" 127.0.0.1 -p 8760-8770 --banners | tee out.txt
+          grep -q "8765/tcp  open" out.txt
+          grep -q "HTTP/1.0 200 OK" out.txt
