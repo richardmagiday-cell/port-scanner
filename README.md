@@ -29,8 +29,8 @@ $ portscan 127.0.0.1 -p 8765,1 --json
 ```
 
 Both runs were captured on Windows, where each refused connect takes about
-2 seconds (see the Windows note below). On Linux the same scans finish in
-milliseconds.
+2 seconds (see the Windows note below). On Linux in CI, the first scan takes
+0.75 s, most of it spent waiting for the web server's banner.
 
 ## How it works
 
